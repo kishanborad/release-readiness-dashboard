@@ -26,75 +26,87 @@ export interface ReleaseState {
   waiverNote: string;
 }
 
+/**
+ * Benchmark presets grounded in published industry data, not real releases.
+ * Delivery figures come from the DORA 2024 Accelerate State of DevOps
+ * Report performance levels (elite, medium and low clusters). Coverage
+ * anchors are the Google Testing Blog tiers: 60 percent acceptable,
+ * 75 percent commendable, 90 percent exemplary. Defect counts are
+ * modelled fills consistent with Capers Jones defect removal efficiency
+ * data (United States average about 85 percent, best in class above
+ * 95 percent, weakest below 80 percent). Performance scores and the
+ * medium and low pass rates are modelled fills between the sourced
+ * anchors. Sources are cited in the README Data sources section.
+ */
 export const PRESETS: ReleaseState[] = [
   {
-    id: 'checkout',
-    name: 'Checkout',
-    version: 'v2.4',
+    id: 'elite',
+    name: 'Elite performer',
+    version: 'DORA 2024',
     date: '2026-11-28',
-    owner: 'Kishan Borad',
-    tagline: 'Payments rework, healthy across the board',
-    coverage: 94,
+    owner: 'Product Owner',
+    tagline: 'DORA 2024 elite cluster: on-demand deploys, 5 percent change fail rate, recovery under one hour',
+    coverage: 90,
     pass: 99,
-    defects: { p0: 0, p1: 0, p2: 2, p3: 5 },
-    perf: 96,
+    defects: { p0: 0, p1: 0, p2: 2, p3: 4 },
+    perf: 95,
     rbDoc: true,
     rbTested: true,
     monitoring: true,
     rbPlan:
-      'Flip the checkout_v2 feature flag off to return to v2.3 instantly. The database migration is backward-compatible, so no data rollback is needed. Rehearsed in staging on 24 Nov; full revert completed in about 12 minutes.',
+      'Automated rollback behind a feature flag, rehearsed in staging. Elite performers in the DORA 2024 report recover from a failed deployment in less than one hour and hold a 5 percent change fail rate, so recovery is a routine operation, not an event.',
     signers: [
-      { role: 'QA', name: 'Dana Whitfield', ready: true },
-      { role: 'Engineering', name: 'Marcus Chen', ready: true },
-      { role: 'Product', name: 'Kishan Borad', ready: true },
+      { role: 'QA', name: 'QA Lead', ready: true },
+      { role: 'Engineering', name: 'Engineering Manager', ready: true },
+      { role: 'Product', name: 'Product Owner', ready: true },
     ],
     waiver: false,
     waiverNote: '',
   },
   {
-    id: 'search',
-    name: 'Search',
-    version: 'v1.9',
+    id: 'medium',
+    name: 'Medium performer',
+    version: 'DORA 2024',
     date: '2026-12-02',
-    owner: 'Kishan Borad',
-    tagline: 'Relevance ranking update, solid but not clean',
-    coverage: 82,
-    pass: 92,
+    owner: 'Product Owner',
+    tagline: 'DORA 2024 medium cluster: weekly to monthly deploys, 10 percent change fail rate, recovery under one day',
+    coverage: 75,
+    pass: 95,
     defects: { p0: 0, p1: 2, p2: 6, p3: 9 },
-    perf: 78,
+    perf: 80,
     rbDoc: true,
     rbTested: true,
     monitoring: true,
     rbPlan:
-      'Restore the previous ranking model (v1.8 weights) from the model registry and purge the search cache. Rehearsed in staging on 20 Nov; restore and cache purge completed in about 25 minutes.',
+      'Restore the previous release from the artifact registry and purge caches, rehearsed in staging. Medium performers in the DORA 2024 report recover from a failed deployment in less than one day, with a 10 percent change fail rate.',
     signers: [
-      { role: 'QA', name: 'Dana Whitfield', ready: true },
-      { role: 'Engineering', name: 'Priya Nair', ready: true },
-      { role: 'Product', name: 'Kishan Borad', ready: true },
+      { role: 'QA', name: 'QA Lead', ready: true },
+      { role: 'Engineering', name: 'Engineering Manager', ready: true },
+      { role: 'Product', name: 'Product Owner', ready: true },
     ],
     waiver: false,
     waiverNote: '',
   },
   {
-    id: 'billing',
-    name: 'Billing',
-    version: 'v3.1',
+    id: 'low',
+    name: 'Low performer',
+    version: 'DORA 2024',
     date: '2026-12-05',
-    owner: 'Kishan Borad',
-    tagline: 'Invoicing overhaul, blocked on a P0 and an untested rollback',
-    coverage: 68,
-    pass: 84,
+    owner: 'Product Owner',
+    tagline: 'DORA 2024 low cluster: monthly to six-monthly deploys, 40 percent change fail rate, recovery one week to one month',
+    coverage: 60,
+    pass: 88,
     defects: { p0: 1, p1: 4, p2: 8, p3: 12 },
-    perf: 62,
+    perf: 65,
     rbDoc: true,
     rbTested: false,
     monitoring: false,
     rbPlan:
-      'Plan drafted: restore the billing database from the pre-release snapshot and redeploy v3.0. Not yet rehearsed in staging, and the snapshot restore time is unmeasured. That is one of the blockers.',
+      'Plan drafted: restore the database from the pre-release snapshot and redeploy the previous version. Not yet rehearsed, and the snapshot restore time is unmeasured. Low performers in the DORA 2024 report take between one week and one month to recover from a failed deployment, with a 40 percent change fail rate. That is one of the blockers.',
     signers: [
-      { role: 'QA', name: 'Dana Whitfield', ready: false },
-      { role: 'Engineering', name: 'Marcus Chen', ready: true },
-      { role: 'Product', name: 'Kishan Borad', ready: false },
+      { role: 'QA', name: 'QA Lead', ready: false },
+      { role: 'Engineering', name: 'Engineering Manager', ready: true },
+      { role: 'Product', name: 'Product Owner', ready: false },
     ],
     waiver: false,
     waiverNote: '',

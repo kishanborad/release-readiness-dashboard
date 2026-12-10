@@ -14,15 +14,15 @@ import {
 import { noteBodyHTML, noteDocumentHTML, noteFilename, noteText } from './lib/releaseNote';
 
 const EXPECTED_CALL: Record<string, { text: string; cls: string }> = {
-  checkout: { text: 'Expected call · Go', cls: 'go' },
-  search: { text: 'Expected call · Conditional Go', cls: 'cond' },
-  billing: { text: 'Expected call · No-Go · hard blockers', cls: 'nogo' },
+  elite: { text: 'Expected call · Go', cls: 'go' },
+  medium: { text: 'Expected call · Conditional Go', cls: 'cond' },
+  low: { text: 'Expected call · No-Go · hard blockers', cls: 'nogo' },
 };
 
 const CIRC = 402.1;
 
 export default function App() {
-  const [activePreset, setActivePreset] = useState<string>('checkout');
+  const [activePreset, setActivePreset] = useState<string>('elite');
   const [custom, setCustom] = useState(false);
   const [state, setState] = useState<ReleaseState>(() => clonePreset(PRESETS[0]));
   const [noteOpen, setNoteOpen] = useState(false);
@@ -159,8 +159,8 @@ export default function App() {
           </p>
         </header>
 
-        <section className="presets" aria-label="Sample releases">
-          <h2>Load a sample release</h2>
+        <section className="presets" aria-label="Benchmark profiles">
+          <h2>Load a benchmark profile</h2>
           <div className="preset-row">
             {PRESETS.map((p) => (
               <button
@@ -171,7 +171,7 @@ export default function App() {
                 onClick={() => loadPreset(p.id)}
               >
                 <span className="p-name">
-                  {p.name} {p.version} <span className="sample-tag">SAMPLE</span>
+                  {p.name} {p.version} <span className="sample-tag">BENCHMARK</span>
                 </span>
                 <span className="p-sub">{p.tagline}</span>
                 <span className={`p-call ${EXPECTED_CALL[p.id].cls}`}>{EXPECTED_CALL[p.id].text}</span>
@@ -186,7 +186,7 @@ export default function App() {
               </b>
               .{' '}
               <button type="button" onClick={() => loadPreset(activePreset)}>
-                Reset to sample
+                Reset to benchmark
               </button>
             </p>
           )}
@@ -578,7 +578,7 @@ export default function App() {
         </section>
 
         <footer className="foot">
-          Sample data only: the three presets are illustrative releases for demonstrating the decision model.
+          Benchmark data: the three presets are modelled on published industry data (DORA 2024 performance levels, Google coverage tiers, Capers Jones defect removal data). Sources and modelled fills are listed in the README.
         </footer>
       </div>
 
